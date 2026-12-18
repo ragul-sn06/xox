@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XOX Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="game-container">
+        <h1>XOX Game</h1>
+        <p class="subtitle">Tic-Tac-Toe</p>
+
+        <div class="controls">
+            <label for="mode">Game mode</label>
+            <select id="mode">
+                <option value="friend">Two Players</option>
+                <option value="computer">Play vs Computer</option>
+            </select>
+            <button id="new-game">New Game</button>
+        </div>
+
+        <p id="message" class="message">Player X's turn</p>
+        <div id="board" class="board" aria-label="Tic-Tac-Toe board">
+            {% for cell in range(9) %}
+            <button class="cell" data-index="{{ cell }}" aria-label="Cell {{ cell + 1 }}"></button>
+            {% endfor %}
+        </div>
+        <p class="help">First player to get three in a row wins.</p>
+    </main>
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
